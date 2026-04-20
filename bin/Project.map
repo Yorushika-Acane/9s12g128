@@ -1,5 +1,5 @@
 
-PROGRAM "D:\Freescale_code\Project\bin\Project.abs"
+PROGRAM "C:\Users\ThinkPad\Desktop\ProjectV1.0\bin\Project.abs"
 
 *********************************************************************************************
 TARGET SECTION
@@ -13,10 +13,11 @@ Linker      : SmartLinker V-5.0.52 Build 15249, Sep  7 2015
 FILE SECTION
 ---------------------------------------------------------------------------------------------
 mc9s12g128.c.o                          Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
-main.c.o                                Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 Start12.c.o                             Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
-can_service.c.o                         Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
+can_app.c.o                             Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
+main.c.o                                Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 hw_clk.c.o                              Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
+hw_can.c.o                              Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 hw_gpio.c.o                             Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 
 *********************************************************************************************
@@ -36,7 +37,7 @@ Section Name                    Size  Type     From       To       Segment
 .init                             15     R     0xC000     0xC00E   ROM_C000
 .startData                        10     R     0xC00F     0xC018   ROM_C000
 .copy                              2     R     0xC019     0xC01A   ROM_C000
-.text                            484     R    0x88000    0x881E3   PAGE_08
+.text                            458     R    0x88000    0x881C9   PAGE_08
 .stack                           256   R/W     0x2000     0x20FF   RAM
 .abs_section_8                     1   N/I        0x8        0x8   .absSeg0
 .abs_section_9                     1   N/I        0x9        0x9   .absSeg1
@@ -304,7 +305,7 @@ Section Name                    Size  Type     From       To       Segment
 .vectSeg263_vect                   2     R     0xFFFE     0xFFFF   .vectSeg263
 
 Summary of section sizes per section type:
-READ_ONLY (R):         201 (dec:      513)
+READ_ONLY (R):         1E7 (dec:      487)
 READ_WRITE (R/W):      100 (dec:      256)
 NO_INIT (N/I):         148 (dec:      328)
 
@@ -353,7 +354,7 @@ MODULE:                 -- mc9s12g128.c.o --
      _CPMUPLL                                    3A       1       1       0   .abs_section_3a
      _CPMURTI                                    3B       1       1       0   .abs_section_3b
      _CPMUCOP                                    3C       1       1       0   .abs_section_3c
-     _CPMUARMCOP                                 3F       1       1       2   .abs_section_3f
+     _CPMUARMCOP                                 3F       1       1       0   .abs_section_3f
      _TIOS                                       40       1       1       0   .abs_section_40
      _CFORC                                      41       1       1       0   .abs_section_41
      _OC7M                                       42       1       1       0   .abs_section_42
@@ -540,7 +541,7 @@ MODULE:                 -- mc9s12g128.c.o --
      _ATDCTL45                                   74       2       2       0   .abs_section_74
      _ATDCMPE                                    78       2       2       0   .abs_section_78
      _ATDSTAT2                                   7A       2       2       0   .abs_section_7a
-     _ATDDIEN                                    7C       2       2       1   .abs_section_7c
+     _ATDDIEN                                    7C       2       2       0   .abs_section_7c
      _ATDCMPHT                                   7E       2       2       0   .abs_section_7e
      _ATDDR0                                     80       2       2       0   .abs_section_80
      _ATDDR1                                     82       2       2       0   .abs_section_82
@@ -575,42 +576,45 @@ MODULE:                 -- mc9s12g128.c.o --
      _FCCOB                                     10A       2       2       0   .abs_section_10a
      _CANRXTSR                                  16E       2       2       0   .abs_section_16e
      _CANTXTSR                                  17E       2       2       0   .abs_section_17e
-     _PT01AD                                    270       2       2       2   .abs_section_270
+     _PT01AD                                    270       2       2       0   .abs_section_270
      _PTI01AD                                   272       2       2       0   .abs_section_272
-     _DDR01AD                                   274       2       2       1   .abs_section_274
+     _DDR01AD                                   274       2       2       0   .abs_section_274
      _PER01AD                                   278       2       2       0   .abs_section_278
      _PPS01AD                                   27A       2       2       0   .abs_section_27a
      _PIE01AD                                   27C       2       2       0   .abs_section_27c
      _PIF01AD                                   27E       2       2       0   .abs_section_27e
      _CPMUAPIR                                  2F4       2       2       0   .abs_section_2f4
      _CPMUIRCTRIM                               2F8       2       2       0   .abs_section_2f8
-MODULE:                 -- main.c.o --
-- PROCEDURES:
-     PAD0_Init                                88000       C      12       2   .text       
-     PAD0_SetFail                             8800C       5       5       2   .text       
-     main                                     88011      48      72       2   .text       
-- VARIABLES:
 MODULE:                 -- Start12.c.o --
 - PROCEDURES:
-     Init                                     88059      29      41       2   .text       
+     Init                                     88000      29      41       2   .text       
      _Startup                                  C000       F      15       0   .init       
 - VARIABLES:
      _startupData                              C00F       6       6       3   .startData  
 - LABELS:
      __SEG_END_SSTACK                          2100       0       0       1               
-MODULE:                 -- can_service.c.o --
+MODULE:                 -- can_app.c.o --
 - PROCEDURES:
-     CAN_Init                                 88082      63      99       2   .text       
-     CAN_Send                                 880E5      69     105       2   .text       
-     CAN_Receive                              8814E      5F      95       2   .text       
+     can_app_init                             88029       D      13       2   .text       
+     can_app_process                          88036      28      40       2   .text       
+- VARIABLES:
+MODULE:                 -- main.c.o --
+- PROCEDURES:
+     main                                     8805E       A      10       2   .text       
 - VARIABLES:
 MODULE:                 -- hw_clk.c.o --
 - PROCEDURES:
-     PLL_Init                                 881AD      26      38       2   .text       
+     pll_init                                 88068      26      38       2   .text       
+- VARIABLES:
+MODULE:                 -- hw_can.c.o --
+- PROCEDURES:
+     can_init                                 8808E      63      99       2   .text       
+     can_send_frame                           880F1      69     105       2   .text       
+     can_receive_frame                        8815A      5F      95       2   .text       
 - VARIABLES:
 MODULE:                 -- hw_gpio.c.o --
 - PROCEDURES:
-     Pin_Init                                 881D3      11      17       2   .text       
+     gpio_init                                881B9      11      17       2   .text       
 - VARIABLES:
 
 *********************************************************************************************
@@ -618,10 +622,11 @@ MODULE STATISTIC
   Name                                      Data   Code  Const
 ---------------------------------------------------------------------------------------------
   mc9s12g128.c.o                             328      0      0
-  main.c.o                                     0     89      0
   Start12.c.o                                  0     56      0
-  can_service.c.o                              0    299      0
+  can_app.c.o                                  0     53      0
+  main.c.o                                     0     10      0
   hw_clk.c.o                                   0     38      0
+  hw_can.c.o                                   0    299      0
   hw_gpio.c.o                                  0     17      0
   other                                      256     12      2
 
@@ -629,8 +634,8 @@ MODULE STATISTIC
 SECTION USE IN OBJECT-ALLOCATION SECTION
 ---------------------------------------------------------------------------------------------
 SECTION: ".text"
-  PAD0_Init PAD0_SetFail main Init CAN_Init CAN_Send CAN_Receive PLL_Init 
-  Pin_Init 
+  Init can_app_init can_app_process main pll_init can_init can_send_frame 
+  can_receive_frame gpio_init 
 SECTION: ".init"
   _Startup 
 SECTION: ".abs_section_8"
@@ -1202,7 +1207,7 @@ OBJECT LIST SORTED BY ADDRESS
      _CPMUPLL                                    3A       1       1       0   .abs_section_3a
      _CPMURTI                                    3B       1       1       0   .abs_section_3b
      _CPMUCOP                                    3C       1       1       0   .abs_section_3c
-     _CPMUARMCOP                                 3F       1       1       2   .abs_section_3f
+     _CPMUARMCOP                                 3F       1       1       0   .abs_section_3f
      _TIOS                                       40       1       1       0   .abs_section_40
      _CFORC                                      41       1       1       0   .abs_section_41
      _OC7M                                       42       1       1       0   .abs_section_42
@@ -1237,7 +1242,7 @@ OBJECT LIST SORTED BY ADDRESS
      _ATDSTAT0                                   76       1       1       0   .abs_section_76
      _ATDCMPE                                    78       2       2       0   .abs_section_78
      _ATDSTAT2                                   7A       2       2       0   .abs_section_7a
-     _ATDDIEN                                    7C       2       2       1   .abs_section_7c
+     _ATDDIEN                                    7C       2       2       0   .abs_section_7c
      _ATDCMPHT                                   7E       2       2       0   .abs_section_7e
      _ATDDR0                                     80       2       2       0   .abs_section_80
      _ATDDR1                                     82       2       2       0   .abs_section_82
@@ -1413,9 +1418,9 @@ OBJECT LIST SORTED BY ADDRESS
      _PPSJ                                      26D       1       1       0   .abs_section_26d
      _PIEJ                                      26E       1       1       0   .abs_section_26e
      _PIFJ                                      26F       1       1       0   .abs_section_26f
-     _PT01AD                                    270       2       2       2   .abs_section_270
+     _PT01AD                                    270       2       2       0   .abs_section_270
      _PTI01AD                                   272       2       2       0   .abs_section_272
-     _DDR01AD                                   274       2       2       1   .abs_section_274
+     _DDR01AD                                   274       2       2       0   .abs_section_274
      _PER01AD                                   278       2       2       0   .abs_section_278
      _PPS01AD                                   27A       2       2       0   .abs_section_27a
      _PIE01AD                                   27C       2       2       0   .abs_section_27c
@@ -1428,22 +1433,19 @@ OBJECT LIST SORTED BY ADDRESS
      _CPMUOSC                                   2FA       1       1       1   .abs_section_2fa
      _CPMUPROT                                  2FB       1       1       2   .abs_section_2fb
      _Startup                                  C000       F      15       0   .init       
-     PAD0_Init                                88000       C      12       2   .text       
-     PAD0_SetFail                             8800C       5       5       2   .text       
-     main                                     88011      48      72       2   .text       
-     Init                                     88059      29      41       2   .text       
-     CAN_Init                                 88082      63      99       2   .text       
-     CAN_Send                                 880E5      69     105       2   .text       
-     CAN_Receive                              8814E      5F      95       2   .text       
-     PLL_Init                                 881AD      26      38       2   .text       
-     Pin_Init                                 881D3      11      17       2   .text       
+     Init                                     88000      29      41       2   .text       
+     can_app_init                             88029       D      13       2   .text       
+     can_app_process                          88036      28      40       2   .text       
+     main                                     8805E       A      10       2   .text       
+     pll_init                                 88068      26      38       2   .text       
+     can_init                                 8808E      63      99       2   .text       
+     can_send_frame                           880F1      69     105       2   .text       
+     can_receive_frame                        8815A      5F      95       2   .text       
+     gpio_init                                881B9      11      17       2   .text       
 
 *********************************************************************************************
 UNUSED-OBJECTS SECTION
 ---------------------------------------------------------------------------------------------
-NOT USED PROCEDURES
-main.c.o:
-  PAD0_SetSuccess 
 
 *********************************************************************************************
 COPYDOWN SECTION
@@ -1456,23 +1458,22 @@ Filling bytes inserted
 OBJECT-DEPENDENCIES SECTION
 ---------------------------------------------------------------------------------------------
 _Startup                  USES __SEG_END_SSTACK Init main 
-PAD0_Init                 USES _ATDDIEN _DDR01AD _PT01AD 
-PAD0_SetFail              USES _PT01AD 
-main                      USES Pin_Init PLL_Init CAN_Init PAD0_Init 
-                                PAD0_SetFail CAN_Receive CAN_Send _CPMUARMCOP 
 Init                      USES _startupData 
-CAN_Init                  USES _CANCTL1 _CANCTL0 _CANBTR0 _CANBTR1 _CANIDAC 
+can_app_init              USES gpio_init pll_init can_init 
+can_app_process           USES can_receive_frame can_send_frame 
+main                      USES can_app_init can_app_process 
+pll_init                  USES _DDRE _CPMUPROT _CPMUCLKS _CPMUOSC _CPMUSYNR 
+                                _CPMUREFDIV _CPMUPOSTDIV _CPMUFLG 
+can_init                  USES _CANCTL1 _CANCTL0 _CANBTR0 _CANBTR1 _CANIDAC 
                                 _CANIDAR0 _CANIDAR1 _CANIDAR2 _CANIDAR3 _CANIDMR0 
                                 _CANIDMR1 _CANIDMR2 _CANIDMR3 _CANRIER _CANTIER 
                                 _CANTBSEL _CANTXIDR0 _CANTXIDR1 _CANTXIDR2 _CANTXIDR3 
                                 _CANTXDLR _CANRFLG 
-CAN_Send                  USES _CANTFLG _CANTBSEL _CANTXIDR0 _CANTXIDR1 
+can_send_frame            USES _CANTFLG _CANTBSEL _CANTXIDR0 _CANTXIDR1 
                                 _CANTXIDR2 _CANTXIDR3 _CANTXDLR _CANTXDSR0 
-CAN_Receive               USES _CANRFLG _CANRXIDR0 _CANRXIDR1 _CANRXDLR 
+can_receive_frame         USES _CANRFLG _CANRXIDR0 _CANRXIDR1 _CANRXDLR 
                                 _CANRXDSR0 
-PLL_Init                  USES _DDRE _CPMUPROT _CPMUCLKS _CPMUOSC _CPMUSYNR 
-                                _CPMUREFDIV _CPMUPOSTDIV _CPMUFLG 
-Pin_Init                  USES _DDRP _PTP _DDRM 
+gpio_init                 USES _DDRP _PTP _DDRM 
 
 *********************************************************************************************
 DEPENDENCY TREE
@@ -1481,20 +1482,20 @@ DEPENDENCY TREE
  | 
  +- main                
  |  | 
- |  +- Pin_Init            
- |  |    
- |  +- PLL_Init            
- |  |    
- |  +- CAN_Init            
- |  |    
- |  +- PAD0_Init           
- |  |    
- |  +- PAD0_SetFail        
- |  |    
- |  +- CAN_Receive         
- |  |    
- |  +- CAN_Send            
- |       
+ |  +- can_app_init        
+ |  |  | 
+ |  |  +- gpio_init           
+ |  |  |    
+ |  |  +- pll_init            
+ |  |  |    
+ |  |  +- can_init            
+ |  |       
+ |  +- can_app_process     
+ |     | 
+ |     +- can_receive_frame   
+ |     |    
+ |     +- can_send_frame      
+ |          
  +- _Startup            
     | 
     +- Init                
@@ -1508,5 +1509,5 @@ STATISTIC SECTION
 ExeFile:
 --------
 Number of blocks to be downloaded: 5
-Total size of all blocks to be downloaded: 513
+Total size of all blocks to be downloaded: 487
 

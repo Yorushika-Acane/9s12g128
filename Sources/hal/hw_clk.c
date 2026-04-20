@@ -1,9 +1,9 @@
+/* hw_clk.c - 时钟驱动实现 */
 #include "hw_clk.h"
-#include <hidef.h>
 #include "derivative.h"
 #include "config.h"
 
-void PLL_Init(void)
+void pll_init(void)
 {
     DDRE &= ~0x03;
 

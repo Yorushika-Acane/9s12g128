@@ -1,11 +1,10 @@
-#include "can_service.h"
-#include <hidef.h>
+#include "hw_can.h"
 #include "derivative.h"
 #include "config.h"
 
-#define CAN_WAIT_LIMIT 60000
+#define CAN_WAIT_LIMIT 60000U
 
-void CAN_Init(void)
+void can_init(void)
 {
     CANCTL1_CANE = 1;
     CANCTL0_INITRQ = 1;
@@ -18,13 +17,12 @@ void CAN_Init(void)
     CANBTR0 = CFG_CANBTR0;
     CANBTR1 = CFG_CANBTR1;
 
-    //CANIDAC = 0x10;
     CANIDAC = 0x00;
     CANIDAR0 = 0x00;
     CANIDAR1 = 0x00;
     CANIDAR2 = 0x00;
     CANIDAR3 = 0x00;
-    CANIDMR0 = 0x00;  // 掩码为0，接收所有ID
+    CANIDMR0 = 0x00;
     CANIDMR1 = 0x00;
     CANIDMR2 = 0x00;
     CANIDMR3 = 0x00;
@@ -45,13 +43,13 @@ void CAN_Init(void)
     while(CANCTL1_INITAK);
 }
 
-unsigned char CAN_Send(unsigned int id, unsigned char *data, unsigned char len)
+unsigned char can_send_frame(unsigned int id, const unsigned char *data, unsigned char len)
 {
     unsigned char i;
     unsigned int wait;
 
-    if(len > 8)
-        len = 8;
+    if(len > CAN_DATA_LEN_MAX)
+        len = CAN_DATA_LEN_MAX;
 
     wait = CAN_WAIT_LIMIT;
     while((CANTFLG & 1) == 0)
@@ -67,7 +65,7 @@ unsigned char CAN_Send(unsigned int id, unsigned char *data, unsigned char len)
     CANTXIDR3 = 0x00;
     CANTXDLR = len & 0x0F;
 
-    for(i=0; i<len; i++)
+    for(i = 0; i < len; i++)
     {
         CANTXDSR_ARR[i] = data[i];
     }
@@ -76,26 +74,26 @@ unsigned char CAN_Send(unsigned int id, unsigned char *data, unsigned char len)
     return 1;
 }
 
-unsigned char CAN_Receive(unsigned int *id, unsigned char *data, unsigned char *len)
+unsigned char can_receive_frame(unsigned int *id, unsigned char *data, unsigned char *len)
 {
     unsigned char i;
-    unsigned char rxLen;
+    unsigned char rx_len;
 
     if((CANRFLG & 1) == 0)
         return 0;
 
     *id = ((unsigned int)CANRXIDR0 << 3) | (CANRXIDR1 >> 5);
-    rxLen = CANRXDLR & 0x0F;
+    rx_len = CANRXDLR & 0x0F;
 
-    if(rxLen > 8)
-        rxLen = 8;
+    if(rx_len > CAN_DATA_LEN_MAX)
+        rx_len = CAN_DATA_LEN_MAX;
 
-    for(i=0; i<rxLen; i++)
+    for(i = 0; i < rx_len; i++)
     {
         data[i] = CANRXDSR_ARR[i];
     }
 
-    *len = rxLen;
+    *len = rx_len;
     CANRFLG = 1;
     return 1;
 }

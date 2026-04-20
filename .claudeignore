@@ -1,0 +1,38 @@
+# 编译产物
+*.o
+*.elf
+*.hex
+*.map
+*.lst
+*.srec
+
+# 备份/临时文件
+*.bak
+*.old
+*.tmp
+*.log
+
+# 你指定要屏蔽的文件夹
+.git/
+bin/
+cmd/
+prm/
+Project_Data/
+
+# 你指定要屏蔽的工程/配置文件
+C_Layout.hwl
+CyclonePro_USB.ini
+Default.mem
+mc9s12g128.h
+P&E_Multilink_USB.ini
+Project.mcp
+
+# 通用构建目录
+/build/
+/output/
+
+# 无关大文件
+*.pdf
+*.zip
+*.rar
+*.7z

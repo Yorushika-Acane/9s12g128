@@ -1,6 +1,6 @@
 #ifndef HW_GPIO_H
 #define HW_GPIO_H
 
-void Pin_Init(void);
+void gpio_init(void);
 
 #endif
