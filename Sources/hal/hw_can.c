@@ -22,10 +22,10 @@ void can_init(void)
     CANIDAR1 = 0x00;
     CANIDAR2 = 0x00;
     CANIDAR3 = 0x00;
-    CANIDMR0 = 0x00;
-    CANIDMR1 = 0x00;
-    CANIDMR2 = 0x00;
-    CANIDMR3 = 0x00;
+    CANIDMR0 = 0xFF;
+    CANIDMR1 = 0xFF;
+    CANIDMR2 = 0xFF;
+    CANIDMR3 = 0xFF;
 
     CANRIER = 0x00;
     CANTIER = 0x00;

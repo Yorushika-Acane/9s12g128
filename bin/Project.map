@@ -14,11 +14,15 @@ FILE SECTION
 ---------------------------------------------------------------------------------------------
 mc9s12g128.c.o                          Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 Start12.c.o                             Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
+rtshc12.c.o (ansibi.lib)                Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 can_app.c.o                             Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 main.c.o                                Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 hw_clk.c.o                              Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 hw_can.c.o                              Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 hw_gpio.c.o                             Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
+uds_core.c.o                            Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
+uds_tp.c.o                              Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
+hw_timer.c.o                            Model: BANKED,        Lang: ANSI-C,        Compiler Version: ANSI-C/cC++ Compiler for HC12 V-5.0.46 Build 15249, Sep  7 2015
 
 *********************************************************************************************
 STARTUP SECTION
@@ -26,8 +30,9 @@ STARTUP SECTION
 Entry point: 0xC000 (_Startup)
 _startupData is allocated at 0xC00F and uses 6 Bytes
 extern struct _tagStartup {
-  unsigned nofZeroOut     0
-  _Copy    *toCopyDownBeg 0xC019
+  unsigned nofZeroOut     1
+  _Range   pZeroOut       0x2100     1141
+  _Copy    *toCopyDownBeg 0xC080
 } _startupData;
 
 *********************************************************************************************
@@ -36,8 +41,9 @@ Section Name                    Size  Type     From       To       Segment
 ---------------------------------------------------------------------------------------------
 .init                             15     R     0xC000     0xC00E   ROM_C000
 .startData                        10     R     0xC00F     0xC018   ROM_C000
-.copy                              2     R     0xC019     0xC01A   ROM_C000
-.text                            458     R    0x88000    0x881C9   PAGE_08
+NON_BANKED                       103     R     0xC019     0xC07F   ROM_C000
+.copy                              2     R     0xC080     0xC081   ROM_C000
+.text                           4108     R    0x88000    0x8900B   PAGE_08
 .stack                           256   R/W     0x2000     0x20FF   RAM
 .abs_section_8                     1   N/I        0x8        0x8   .absSeg0
 .abs_section_9                     1   N/I        0x9        0x9   .absSeg1
@@ -302,17 +308,20 @@ Section Name                    Size  Type     From       To       Segment
 .abs_section_27e                   2   N/I      0x27E      0x27F   .absSeg260
 .abs_section_2f4                   2   N/I      0x2F4      0x2F5   .absSeg261
 .abs_section_2f8                   2   N/I      0x2F8      0x2F9   .absSeg262
-.vectSeg263_vect                   2     R     0xFFFE     0xFFFF   .vectSeg263
+.bss                            1141   R/W     0x2100     0x2574   RAM
+.vectSeg263_vect                   2     R     0xFFF0     0xFFF1   .vectSeg263
+.vectSeg264_vect                   2     R     0xFFFE     0xFFFF   .vectSeg264
 
 Summary of section sizes per section type:
-READ_ONLY (R):         1E7 (dec:      487)
-READ_WRITE (R/W):      100 (dec:      256)
+READ_ONLY (R):        1092 (dec:     4242)
+READ_WRITE (R/W):      575 (dec:     1397)
 NO_INIT (N/I):         148 (dec:      328)
 
 *********************************************************************************************
 VECTOR-ALLOCATION SECTION
     Address     InitValue   InitFunction
 ---------------------------------------------------------------------------------------------
+     0xFFF0        0xC06D   rti_isr
      0xFFFE        0xC000   _Startup
 
 *********************************************************************************************
@@ -348,12 +357,12 @@ MODULE:                 -- mc9s12g128.c.o --
      _CPMUSYNR                                   34       1       1       1   .abs_section_34
      _CPMUREFDIV                                 35       1       1       1   .abs_section_35
      _CPMUPOSTDIV                                36       1       1       1   .abs_section_36
-     _CPMUFLG                                    37       1       1       1   .abs_section_37
-     _CPMUINT                                    38       1       1       0   .abs_section_38
+     _CPMUFLG                                    37       1       1       2   .abs_section_37
+     _CPMUINT                                    38       1       1       3   .abs_section_38
      _CPMUCLKS                                   39       1       1       2   .abs_section_39
      _CPMUPLL                                    3A       1       1       0   .abs_section_3a
-     _CPMURTI                                    3B       1       1       0   .abs_section_3b
-     _CPMUCOP                                    3C       1       1       0   .abs_section_3c
+     _CPMURTI                                    3B       1       1       1   .abs_section_3b
+     _CPMUCOP                                    3C       1       1       1   .abs_section_3c
      _CPMUARMCOP                                 3F       1       1       0   .abs_section_3f
      _TIOS                                       40       1       1       0   .abs_section_40
      _CFORC                                      41       1       1       0   .abs_section_41
@@ -593,29 +602,112 @@ MODULE:                 -- Start12.c.o --
      _startupData                              C00F       6       6       3   .startData  
 - LABELS:
      __SEG_END_SSTACK                          2100       0       0       1               
+MODULE:                 -- rtshc12.c.o (ansibi.lib) --
+- PROCEDURES:
+     _LCMP                                     C019      19      25       6   NON_BANKED  
+     _LINC                                     C032       5       5       1   NON_BANKED  
+     _CASE_DIRECT_BYTE                         C037       5       5       3   NON_BANKED  
+     _CASE_SEARCH_8                            C03C      17      23       1   NON_BANKED  
+     _CASE_SEARCH_8_BYTE                       C053      1A      26       2   NON_BANKED  
+- VARIABLES:
 MODULE:                 -- can_app.c.o --
 - PROCEDURES:
-     can_app_init                             88029       D      13       2   .text       
-     can_app_process                          88036      28      40       2   .text       
+     can_app_init                             88029      15      21       2   .text       
+     can_app_process                          8803E      42      66       2   .text       
 - VARIABLES:
 MODULE:                 -- main.c.o --
 - PROCEDURES:
-     main                                     8805E       A      10       2   .text       
+     main                                     88080       A      10       2   .text       
 - VARIABLES:
 MODULE:                 -- hw_clk.c.o --
 - PROCEDURES:
-     pll_init                                 88068      26      38       2   .text       
+     pll_init                                 8808A      26      38       2   .text       
 - VARIABLES:
 MODULE:                 -- hw_can.c.o --
 - PROCEDURES:
-     can_init                                 8808E      63      99       2   .text       
-     can_send_frame                           880F1      69     105       2   .text       
-     can_receive_frame                        8815A      5F      95       2   .text       
+     can_init                                 880B0      65     101       2   .text       
+     can_send_frame                           88115      69     105      10   .text       
+     can_receive_frame                        8817E      5F      95       2   .text       
 - VARIABLES:
 MODULE:                 -- hw_gpio.c.o --
 - PROCEDURES:
-     gpio_init                                881B9      11      17       2   .text       
+     gpio_init                                881DD      11      17       2   .text       
 - VARIABLES:
+MODULE:                 -- uds_core.c.o --
+- PROCEDURES:
+     uds_init                                 881EE      27      39       2   .text       
+     uds_process                              88215      6B     107       2   .text       
+     uds_on_request                           88280      F3     243       4   .text       
+     send_nrc                                 88373      22      34      26   .text       
+     check_session                            88395      48      72       2   .text       
+     check_security                           883DD      23      35       2   .text       
+     reset_session                            88400       F      15       2   .text       
+     svc_session_ctrl                         8840F      7C     124       2   .text       
+     svc_ecu_reset                            8848B      5E      94       2   .text       
+     svc_clear_dtc                            884E9      32      50       2   .text       
+     svc_read_dtc                             8851B      F0     240       4   .text       
+     svc_read_did                             8860B      5D      93       2   .text       
+     svc_security                             88668      E7     231       2   .text       
+     svc_write_did                            8874F      59      89       2   .text       
+     svc_routine_ctrl                         887A8      72     114       2   .text       
+     svc_req_download                         8881A     115     277       4   .text       
+     svc_transfer_data                        8892F      B7     183       2   .text       
+     svc_req_transfer_exit                    889E6      29      41       2   .text       
+     did_read                                 88A0F     166     358       4   .text       
+     did_write                                88B75      15      21       2   .text       
+     sec_generate_seed                        88B8A      1B      27       2   .text       
+     sec_verify_key                           88BA5      25      37       2   .text       
+     dtc_clear                                88BCA      75     117       2   .text       
+- VARIABLES:
+     session                                   2100       1       1       7   .bss        
+     s3_timer                                  2101       4       4       9   .bss        
+     sec_level                                 2105       1       1       7   .bss        
+     sec_seed                                  2106       2       2       4   .bss        
+     sec_seed_valid                            2108       1       1       6   .bss        
+     sec_attempt_cnt                           2109       1       1       5   .bss        
+     sec_delay_timer                           210A       4       4      13   .bss        
+     dtc_count                                 210E       1       1       6   .bss        
+     dtc_list                                  210F      3C      60      12   .bss        
+     dl_state                                  214B       1       1       8   .bss        
+     dl_block_seq                              214C       1       1       3   .bss        
+     dl_address                                214D       4       4       2   .bss        
+     dl_size                                   2151       4       4       5   .bss        
+     dl_received                               2155       4       4      10   .bss        
+     dl_buf                                    2159      FF     255       1   .bss        
+     resp.1                                    2258     100     256      10   .bss        
+     resp.2                                    2358     100     256       5   .bss        
+MODULE:                 -- uds_tp.c.o --
+- PROCEDURES:
+     uds_tp_on_can_rx                         88C3F     181     385      15   .text       
+     uds_tp_process                           88DC0      BC     188       2   .text       
+     uds_tp_send                              88E7C      34      52      24   .text       
+     tp_send_fc                               88EB0      24      36       2   .text       
+     tp_send_sf                               88ED4      57      87       2   .text       
+     tp_send_ff                               88F2B      46      70       2   .text       
+     tp_send_cf                               88F71      7E     126       2   .text       
+- VARIABLES:
+     rx_state                                  2458       1       1       6   .bss        
+     rx_sn                                     2459       1       1       3   .bss        
+     rx_total                                  245A       2       2       5   .bss        
+     rx_received                               245C       2       2       6   .bss        
+     rx_buf                                    245E     100     256       2   .bss        
+     tx_state                                  255E       1       1       9   .bss        
+     tx_sn                                     255F       1       1       3   .bss        
+     tx_total                                  2560       2       2       3   .bss        
+     tx_sent                                   2562       2       2       8   .bss        
+     tx_bs                                     2564       1       1       3   .bss        
+     tx_stmin                                  2565       1       1       4   .bss        
+     tx_bc                                     2566       1       1       3   .bss        
+     tx_timer                                  2567       4       4      10   .bss        
+     tx_buf                                    256B       2       2       2   .bss        
+     rx_timer                                  256D       4       4       5   .bss        
+MODULE:                 -- hw_timer.c.o --
+- PROCEDURES:
+     timer_init                               88FEF      10      16       2   .text       
+     timer_get_ms                             88FFF       D      13      20   .text       
+     rti_isr                                   C06D      13      19       0   NON_BANKED  
+- VARIABLES:
+     s_tick_ms                                 2571       4       4       8   .bss        
 
 *********************************************************************************************
 MODULE STATISTIC
@@ -623,21 +715,39 @@ MODULE STATISTIC
 ---------------------------------------------------------------------------------------------
   mc9s12g128.c.o                             328      0      0
   Start12.c.o                                  0     56      0
-  can_app.c.o                                  0     53      0
+  rtshc12.c.o (ansibi.lib)                     0     84      0
+  can_app.c.o                                  0     87      0
   main.c.o                                     0     10      0
   hw_clk.c.o                                   0     38      0
-  hw_can.c.o                                   0    299      0
+  hw_can.c.o                                   0    301      0
   hw_gpio.c.o                                  0     17      0
-  other                                      256     12      2
+  uds_core.c.o                               856   2641      0
+  uds_tp.c.o                                 281    944      0
+  hw_timer.c.o                                 4     48      0
+  other                                      256     14      2
 
 *********************************************************************************************
 SECTION USE IN OBJECT-ALLOCATION SECTION
 ---------------------------------------------------------------------------------------------
 SECTION: ".text"
   Init can_app_init can_app_process main pll_init can_init can_send_frame 
-  can_receive_frame gpio_init 
+  can_receive_frame gpio_init uds_init uds_process uds_on_request send_nrc 
+  check_session check_security reset_session svc_session_ctrl svc_ecu_reset 
+  svc_clear_dtc svc_read_dtc svc_read_did svc_security svc_write_did 
+  svc_routine_ctrl svc_req_download svc_transfer_data svc_req_transfer_exit 
+  did_read did_write sec_generate_seed sec_verify_key dtc_clear 
+  uds_tp_on_can_rx uds_tp_process uds_tp_send tp_send_fc tp_send_sf tp_send_ff 
+  tp_send_cf timer_init timer_get_ms 
+SECTION: ".bss"
+  session s3_timer sec_level sec_seed sec_seed_valid sec_attempt_cnt 
+  sec_delay_timer dtc_count dtc_list dl_state dl_block_seq dl_address dl_size 
+  dl_received dl_buf resp.1 resp.2 rx_state rx_sn rx_total rx_received rx_buf 
+  tx_state tx_sn tx_total tx_sent tx_bs tx_stmin tx_bc tx_timer tx_buf rx_timer 
+  s_tick_ms 
 SECTION: ".init"
   _Startup 
+SECTION: "NON_BANKED"
+  _LCMP _LINC _CASE_DIRECT_BYTE _CASE_SEARCH_8 _CASE_SEARCH_8_BYTE rti_isr 
 SECTION: ".abs_section_8"
   _PORTE 
 SECTION: ".abs_section_9"
@@ -1201,12 +1311,12 @@ OBJECT LIST SORTED BY ADDRESS
      _CPMUSYNR                                   34       1       1       1   .abs_section_34
      _CPMUREFDIV                                 35       1       1       1   .abs_section_35
      _CPMUPOSTDIV                                36       1       1       1   .abs_section_36
-     _CPMUFLG                                    37       1       1       1   .abs_section_37
-     _CPMUINT                                    38       1       1       0   .abs_section_38
+     _CPMUFLG                                    37       1       1       2   .abs_section_37
+     _CPMUINT                                    38       1       1       3   .abs_section_38
      _CPMUCLKS                                   39       1       1       2   .abs_section_39
      _CPMUPLL                                    3A       1       1       0   .abs_section_3a
-     _CPMURTI                                    3B       1       1       0   .abs_section_3b
-     _CPMUCOP                                    3C       1       1       0   .abs_section_3c
+     _CPMURTI                                    3B       1       1       1   .abs_section_3b
+     _CPMUCOP                                    3C       1       1       1   .abs_section_3c
      _CPMUARMCOP                                 3F       1       1       0   .abs_section_3f
      _TIOS                                       40       1       1       0   .abs_section_40
      _CFORC                                      41       1       1       0   .abs_section_41
@@ -1432,25 +1542,110 @@ OBJECT LIST SORTED BY ADDRESS
      _CPMUIRCTRIM                               2F8       2       2       0   .abs_section_2f8
      _CPMUOSC                                   2FA       1       1       1   .abs_section_2fa
      _CPMUPROT                                  2FB       1       1       2   .abs_section_2fb
+     session                                   2100       1       1       7   .bss        
+     s3_timer                                  2101       4       4       9   .bss        
+     sec_level                                 2105       1       1       7   .bss        
+     sec_seed                                  2106       2       2       4   .bss        
+     sec_seed_valid                            2108       1       1       6   .bss        
+     sec_attempt_cnt                           2109       1       1       5   .bss        
+     sec_delay_timer                           210A       4       4      13   .bss        
+     dtc_count                                 210E       1       1       6   .bss        
+     dtc_list                                  210F      3C      60      12   .bss        
+     dl_state                                  214B       1       1       8   .bss        
+     dl_block_seq                              214C       1       1       3   .bss        
+     dl_address                                214D       4       4       2   .bss        
+     dl_size                                   2151       4       4       5   .bss        
+     dl_received                               2155       4       4      10   .bss        
+     dl_buf                                    2159      FF     255       1   .bss        
+     resp.1                                    2258     100     256      10   .bss        
+     resp.2                                    2358     100     256       5   .bss        
+     rx_state                                  2458       1       1       6   .bss        
+     rx_sn                                     2459       1       1       3   .bss        
+     rx_total                                  245A       2       2       5   .bss        
+     rx_received                               245C       2       2       6   .bss        
+     rx_buf                                    245E     100     256       2   .bss        
+     tx_state                                  255E       1       1       9   .bss        
+     tx_sn                                     255F       1       1       3   .bss        
+     tx_total                                  2560       2       2       3   .bss        
+     tx_sent                                   2562       2       2       8   .bss        
+     tx_bs                                     2564       1       1       3   .bss        
+     tx_stmin                                  2565       1       1       4   .bss        
+     tx_bc                                     2566       1       1       3   .bss        
+     tx_timer                                  2567       4       4      10   .bss        
+     tx_buf                                    256B       2       2       2   .bss        
+     rx_timer                                  256D       4       4       5   .bss        
+     s_tick_ms                                 2571       4       4       8   .bss        
      _Startup                                  C000       F      15       0   .init       
+     _LCMP                                     C019      19      25       6   NON_BANKED  
+     _LINC                                     C032       5       5       1   NON_BANKED  
+     _CASE_DIRECT_BYTE                         C037       5       5       3   NON_BANKED  
+     _CASE_SEARCH_8                            C03C      17      23       1   NON_BANKED  
+     _CASE_SEARCH_8_BYTE                       C053      1A      26       2   NON_BANKED  
+     rti_isr                                   C06D      13      19       0   NON_BANKED  
      Init                                     88000      29      41       2   .text       
-     can_app_init                             88029       D      13       2   .text       
-     can_app_process                          88036      28      40       2   .text       
-     main                                     8805E       A      10       2   .text       
-     pll_init                                 88068      26      38       2   .text       
-     can_init                                 8808E      63      99       2   .text       
-     can_send_frame                           880F1      69     105       2   .text       
-     can_receive_frame                        8815A      5F      95       2   .text       
-     gpio_init                                881B9      11      17       2   .text       
+     can_app_init                             88029      15      21       2   .text       
+     can_app_process                          8803E      42      66       2   .text       
+     main                                     88080       A      10       2   .text       
+     pll_init                                 8808A      26      38       2   .text       
+     can_init                                 880B0      65     101       2   .text       
+     can_send_frame                           88115      69     105      10   .text       
+     can_receive_frame                        8817E      5F      95       2   .text       
+     gpio_init                                881DD      11      17       2   .text       
+     uds_init                                 881EE      27      39       2   .text       
+     uds_process                              88215      6B     107       2   .text       
+     uds_on_request                           88280      F3     243       4   .text       
+     send_nrc                                 88373      22      34      26   .text       
+     check_session                            88395      48      72       2   .text       
+     check_security                           883DD      23      35       2   .text       
+     reset_session                            88400       F      15       2   .text       
+     svc_session_ctrl                         8840F      7C     124       2   .text       
+     svc_ecu_reset                            8848B      5E      94       2   .text       
+     svc_clear_dtc                            884E9      32      50       2   .text       
+     svc_read_dtc                             8851B      F0     240       4   .text       
+     svc_read_did                             8860B      5D      93       2   .text       
+     svc_security                             88668      E7     231       2   .text       
+     svc_write_did                            8874F      59      89       2   .text       
+     svc_routine_ctrl                         887A8      72     114       2   .text       
+     svc_req_download                         8881A     115     277       4   .text       
+     svc_transfer_data                        8892F      B7     183       2   .text       
+     svc_req_transfer_exit                    889E6      29      41       2   .text       
+     did_read                                 88A0F     166     358       4   .text       
+     did_write                                88B75      15      21       2   .text       
+     sec_generate_seed                        88B8A      1B      27       2   .text       
+     sec_verify_key                           88BA5      25      37       2   .text       
+     dtc_clear                                88BCA      75     117       2   .text       
+     uds_tp_on_can_rx                         88C3F     181     385      15   .text       
+     uds_tp_process                           88DC0      BC     188       2   .text       
+     uds_tp_send                              88E7C      34      52      24   .text       
+     tp_send_fc                               88EB0      24      36       2   .text       
+     tp_send_sf                               88ED4      57      87       2   .text       
+     tp_send_ff                               88F2B      46      70       2   .text       
+     tp_send_cf                               88F71      7E     126       2   .text       
+     timer_init                               88FEF      10      16       2   .text       
+     timer_get_ms                             88FFF       D      13      20   .text       
 
 *********************************************************************************************
 UNUSED-OBJECTS SECTION
 ---------------------------------------------------------------------------------------------
+NOT USED PROCEDURES
+rtshc12.c.o (ansibi.lib):
+  _BSHL _BSHRS _BSHRU _BDIVMODU _BDIVMODS _ISHL _ISHRU _ISHRS _LSHL _LSHRU 
+  _LSHRS _LADD _LSUB _LAND _LOR _LXOR _LCMP_P _LCMP_PP _LNEG _LCOM _LDEC _LMUL 
+  _LMULU16x32 _LMULS16x32 _lDivMod _LDIVU _NEG_P _LDIVS _LMODU _LMODS _ILSEXT 
+  _COPY _CASE_DIRECT _CASE_CHECKED _CASE_CHECKED_BYTE _CASE_SEARCH 
+  _CASE_SEARCH_BYTE _FCALL _FPCMP 
+uds_core.c.o:
+  dtc_add 
+uds_tp.c.o:
+  uds_tp_init 
+NOT USED VARIABLES
+rtshc12.c.o (ansibi.lib):
+  _PowOfTwo_8 _PowOfTwo_16 _PowOfTwo_32 errno 
 
 *********************************************************************************************
 COPYDOWN SECTION
 ---------------------------------------------------------------------------------------------
-------- ROM-ADDRESS: 0xC019 ---- SIZE       2 ---
+------- ROM-ADDRESS: 0xC080 ---- SIZE       2 ---
 Filling bytes inserted
  0000
 
@@ -1458,9 +1653,11 @@ Filling bytes inserted
 OBJECT-DEPENDENCIES SECTION
 ---------------------------------------------------------------------------------------------
 _Startup                  USES __SEG_END_SSTACK Init main 
+rti_isr                   USES _CPMUFLG s_tick_ms _LINC 
 Init                      USES _startupData 
-can_app_init              USES gpio_init pll_init can_init 
-can_app_process           USES can_receive_frame can_send_frame 
+can_app_init              USES gpio_init pll_init timer_init can_init uds_init 
+can_app_process           USES can_receive_frame uds_tp_on_can_rx 
+                                can_send_frame uds_tp_process uds_process 
 main                      USES can_app_init can_app_process 
 pll_init                  USES _DDRE _CPMUPROT _CPMUCLKS _CPMUOSC _CPMUSYNR 
                                 _CPMUREFDIV _CPMUPOSTDIV _CPMUFLG 
@@ -1474,6 +1671,56 @@ can_send_frame            USES _CANTFLG _CANTBSEL _CANTXIDR0 _CANTXIDR1
 can_receive_frame         USES _CANRFLG _CANRXIDR0 _CANRXIDR1 _CANRXDLR 
                                 _CANRXDSR0 
 gpio_init                 USES _DDRP _PTP _DDRM 
+uds_init                  USES session timer_get_ms s3_timer sec_level 
+                                sec_seed_valid sec_attempt_cnt sec_delay_timer dtc_count 
+                                dl_state 
+uds_process               USES timer_get_ms session s3_timer _LCMP 
+                                reset_session sec_delay_timer sec_attempt_cnt 
+uds_on_request            USES session timer_get_ms s3_timer check_session 
+                                uds_on_request check_security _CASE_DIRECT_BYTE 
+                                _CASE_SEARCH_8_BYTE svc_session_ctrl svc_ecu_reset svc_clear_dtc 
+                                svc_read_dtc svc_read_did svc_security svc_write_did 
+                                svc_routine_ctrl svc_req_download svc_transfer_data 
+                                svc_req_transfer_exit send_nrc 
+send_nrc                  USES uds_tp_send 
+check_session             USES _CASE_DIRECT_BYTE _CASE_SEARCH_8_BYTE session 
+check_security            USES sec_level 
+reset_session             USES session sec_level sec_seed_valid dl_state 
+svc_session_ctrl          USES send_nrc session sec_level sec_seed_valid 
+                                dl_state timer_get_ms s3_timer uds_tp_send 
+svc_ecu_reset             USES send_nrc uds_tp_send _CPMUCOP 
+svc_clear_dtc             USES send_nrc dtc_clear uds_tp_send 
+svc_read_dtc              USES svc_read_dtc dtc_count resp.1 send_nrc dtc_list 
+                                uds_tp_send 
+svc_read_did              USES resp.2 did_read send_nrc uds_tp_send 
+svc_security              USES sec_delay_timer sec_level sec_seed 
+                                sec_generate_seed sec_seed_valid sec_verify_key sec_attempt_cnt 
+                                timer_get_ms send_nrc uds_tp_send 
+svc_write_did             USES did_write send_nrc uds_tp_send 
+svc_routine_ctrl          USES send_nrc uds_tp_send 
+svc_req_download          USES dl_state svc_req_download send_nrc dl_address 
+                                dl_size dl_received dl_block_seq uds_tp_send 
+svc_transfer_data         USES dl_state dl_block_seq send_nrc dl_received 
+                                dl_size _LCMP dl_buf uds_tp_send 
+svc_req_transfer_exit     USES dl_state send_nrc uds_tp_send 
+did_read                  USES _CASE_DIRECT_BYTE did_read 
+sec_generate_seed         USES timer_get_ms 
+dtc_clear                 USES dtc_count dtc_list 
+uds_tp_on_can_rx          USES _CASE_SEARCH_8 uds_tp_on_can_rx rx_state 
+                                rx_total rx_received rx_sn tp_send_fc rx_buf 
+                                uds_on_request tx_state tx_bs tx_stmin tx_bc timer_get_ms 
+                                tx_timer rx_timer 
+uds_tp_process            USES timer_get_ms rx_state rx_timer _LCMP tx_state 
+                                tx_timer tx_stmin tp_send_cf tx_bc tx_sent tx_total 
+                                tx_bs 
+uds_tp_send               USES tx_buf tx_total tx_sent tp_send_sf tp_send_ff 
+                                tx_state timer_get_ms tx_timer 
+tp_send_fc                USES can_send_frame 
+tp_send_sf                USES can_send_frame 
+tp_send_ff                USES tx_sent can_send_frame 
+tp_send_cf                USES tx_sn tx_total tx_sent tx_buf can_send_frame 
+timer_init                USES s_tick_ms _CPMURTI _CPMUINT 
+timer_get_ms              USES _CPMUINT s_tick_ms 
 
 *********************************************************************************************
 DEPENDENCY TREE
@@ -1488,26 +1735,180 @@ DEPENDENCY TREE
  |  |  |    
  |  |  +- pll_init            
  |  |  |    
+ |  |  +- timer_init          
+ |  |  |    
  |  |  +- can_init            
- |  |       
+ |  |  |    
+ |  |  +- uds_init            
+ |  |     | 
+ |  |     +- timer_get_ms        
+ |  |          
  |  +- can_app_process     
  |     | 
  |     +- can_receive_frame   
  |     |    
- |     +- can_send_frame      
- |          
+ |     +- uds_tp_on_can_rx    
+ |     |  | 
+ |     |  +- _CASE_SEARCH_8      
+ |     |  |    
+ |     |  +- tp_send_fc          
+ |     |  |  | 
+ |     |  |  +- can_send_frame      
+ |     |  |       
+ |     |  +- uds_on_request      
+ |     |  |  | 
+ |     |  |  +- timer_get_ms         (see above)
+ |     |  |  |  
+ |     |  |  +- check_session       
+ |     |  |  |  | 
+ |     |  |  |  +- _CASE_DIRECT_BYTE   
+ |     |  |  |  |    
+ |     |  |  |  +- _CASE_SEARCH_8_BYTE 
+ |     |  |  |       
+ |     |  |  +- check_security      
+ |     |  |  |    
+ |     |  |  +- _CASE_DIRECT_BYTE    (see above)
+ |     |  |  |  
+ |     |  |  +- _CASE_SEARCH_8_BYTE  (see above)
+ |     |  |  |  
+ |     |  |  +- svc_session_ctrl    
+ |     |  |  |  | 
+ |     |  |  |  +- send_nrc            
+ |     |  |  |  |  | 
+ |     |  |  |  |  +- uds_tp_send         
+ |     |  |  |  |     | 
+ |     |  |  |  |     +- tp_send_sf          
+ |     |  |  |  |     |  | 
+ |     |  |  |  |     |  +- can_send_frame       (see above)
+ |     |  |  |  |     |     
+ |     |  |  |  |     +- tp_send_ff          
+ |     |  |  |  |     |  | 
+ |     |  |  |  |     |  +- can_send_frame       (see above)
+ |     |  |  |  |     |     
+ |     |  |  |  |     +- timer_get_ms         (see above)
+ |     |  |  |  |        
+ |     |  |  |  +- timer_get_ms         (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_ecu_reset       
+ |     |  |  |  | 
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_clear_dtc       
+ |     |  |  |  | 
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- dtc_clear           
+ |     |  |  |  |    
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_read_dtc        
+ |     |  |  |  | 
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_read_did        
+ |     |  |  |  | 
+ |     |  |  |  +- did_read            
+ |     |  |  |  |  | 
+ |     |  |  |  |  +- _CASE_DIRECT_BYTE    (see above)
+ |     |  |  |  |     
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_security        
+ |     |  |  |  | 
+ |     |  |  |  +- sec_generate_seed   
+ |     |  |  |  |  | 
+ |     |  |  |  |  +- timer_get_ms         (see above)
+ |     |  |  |  |     
+ |     |  |  |  +- sec_verify_key      
+ |     |  |  |  |    
+ |     |  |  |  +- timer_get_ms         (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_write_did       
+ |     |  |  |  | 
+ |     |  |  |  +- did_write           
+ |     |  |  |  |    
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_routine_ctrl    
+ |     |  |  |  | 
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_req_download    
+ |     |  |  |  | 
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_transfer_data   
+ |     |  |  |  | 
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- _LCMP               
+ |     |  |  |  |    
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- svc_req_transfer_exit
+ |     |  |  |  | 
+ |     |  |  |  +- send_nrc             (see above)
+ |     |  |  |  |  
+ |     |  |  |  +- uds_tp_send          (see above)
+ |     |  |  |     
+ |     |  |  +- send_nrc             (see above)
+ |     |  |     
+ |     |  +- timer_get_ms         (see above)
+ |     |     
+ |     +- can_send_frame       (see above)
+ |     |  
+ |     +- uds_tp_process      
+ |     |  | 
+ |     |  +- timer_get_ms         (see above)
+ |     |  |  
+ |     |  +- _LCMP                (see above)
+ |     |  |  
+ |     |  +- tp_send_cf          
+ |     |     | 
+ |     |     +- can_send_frame       (see above)
+ |     |        
+ |     +- uds_process         
+ |        | 
+ |        +- timer_get_ms         (see above)
+ |        |  
+ |        +- _LCMP                (see above)
+ |        |  
+ |        +- reset_session       
+ |             
  +- _Startup            
     | 
     +- Init                
     |    
     +- main                 (see above)
        
+ rti_isr             
+ | 
+ +- _LINC               
+      
 *********************************************************************************************
 STATISTIC SECTION
 ---------------------------------------------------------------------------------------------
 
 ExeFile:
 --------
-Number of blocks to be downloaded: 5
-Total size of all blocks to be downloaded: 487
+Number of blocks to be downloaded: 7
+Total size of all blocks to be downloaded: 4242
 

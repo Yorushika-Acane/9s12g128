@@ -4,8 +4,8 @@
 /************************************************
  * 时钟配置
  ************************************************/
-#define F_OSC       8000000U     // 外部晶振 8MHz
-#define F_BUS       24000000U    // 目标总线时钟 24MHz
+#define F_OSC       8000000U     /* 外部晶振 8MHz */
+#define F_BUS       24000000U    /* 目标总线时钟 24MHz */
 
 //#define CFG_CPMUSYNR      0x03
 #define CFG_CPMUSYNR      0x05
@@ -26,15 +26,19 @@
 /************************************************
  * 引脚配置
  ************************************************/
-// CAN 收发器 STB 引脚：PP0
+/* CAN 收发器 STB 引脚: PP0 */
 #define CAN_STB_DDR       DDRP
 #define CAN_STB_PORT      PTP
 #define CAN_STB_PIN       0x01
 
-// CAN 引脚 PM0(RX), PM1(TX)
+/* CAN 引脚 PM0(RX), PM1(TX) */
 #define CAN_RX_DDR        DDRM
 #define CAN_RX_PIN        0x01
 #define CAN_TX_DDR        DDRM
 #define CAN_TX_PIN        0x02
+
+/************************************************
+ * UDS 配置 (定义在 uds_tp.h 中)
+ ************************************************/
 
 #endif

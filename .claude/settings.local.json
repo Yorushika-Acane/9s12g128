@@ -2,7 +2,16 @@
   "permissions": {
     "allow": [
       "Bash(file *)",
-      "Bash(xxd Sources/config.h)"
+      "Bash(xxd Sources/config.h)",
+      "Bash(powershell *)",
+      "Bash(xxd \"C:\\\\Users\\\\ThinkPad\\\\Desktop\\\\ProjectV1.0\\\\Sources\\\\app\\\\main.c\")",
+      "Bash(git check-attr *)",
+      "Bash(git config *)",
+      "Bash(\"C:/Windows/System32/WindowsPowerShell/v1.0/code.exe\" --wait Sources/middleware/uds_core.h)",
+      "Bash(\"C:/Windows/System32/WindowsPowerShell/v1.0/code.exe\" --wait Sources/middleware/uds_core.c)",
+      "Bash(\"C:/Windows/System32/WindowsPowerShell/v1.0/code.exe\" --wait Sources/middleware/uds_tp.h)",
+      "Bash(\"C:/Windows/System32/WindowsPowerShell/v1.0/code.exe\" --wait Sources/middleware/uds_tp.c)",
+      "Bash(\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\code.exe\" --diff \"C:\\\\Users\\\\ThinkPad\\\\Desktop\\\\ProjectV1.0\\\\Sources\\\\middleware\\\\uds_tp.h\" \"C:\\\\Users\\\\ThinkPad\\\\Desktop\\\\ProjectV1.0\\\\Sources\\\\middleware\\\\uds_tp.c\")"
     ]
   }
 }
